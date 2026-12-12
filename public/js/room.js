@@ -133,7 +133,19 @@ export class Room {
     add(s, bx(0.95, 0.56, 0.04), mat(0x0b0e14), 0, 1.55, -3.15);
     add(s, cy(0.03, 0.37), metal, 0, 1.08, -3.15);
     add(s, bx(0.3, 0.02, 0.2), metal, 0, 0.91, -3.15);
-    s.add(Object.assign(new THREE.Mesh(new THREE.PlaneGeometry(0.88, 0.5), new THREE.MeshBasicMaterial({ map: this.tex, toneMapped: false })), { position: V(0, 1.55, -3.128) }));
+    
+    const screen = new THREE.Mesh(
+  new THREE.PlaneGeometry(0.88, 0.5),
+  new THREE.MeshBasicMaterial({
+    map: this.tex,
+    toneMapped: false
+  })
+);
+
+screen.position.set(0, 1.55, -3.128);
+
+s.add(screen);
+
 
     // PSU + power switch
     add(s, bx(0.3, 0.2, 0.25), mat(0x111827), 0.95, 1.0, -2.8);
