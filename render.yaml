@@ -1,0 +1,14 @@
+# Render Blueprint: Dashboard -> New -> Blueprint -> pick this repo.
+services:
+  - type: web
+    name: cpu-repair-challenge
+    runtime: node
+    plan: free            # use "starter" for 20-player matches (free tier sleeps when idle)
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: HOST_PIN     # optional but recommended: stops others claiming the "Syahirah" name
+        sync: false
